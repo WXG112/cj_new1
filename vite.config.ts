@@ -17,18 +17,19 @@ export default defineConfig({
         targets: [
           { src: 'manifest.json', dest: 'dist' },
           { src: "src/icons/**", dest: 'dist/icons' },
-
+          { src: '../native/**', dest: 'dist/native' },
         ],
 
       })
     ],
+
+
     resolve: {
       alias: {
         '@': fileURLToPath(new URL('./src', import.meta.url))
       }
     },
     build: {
-
       outDir: path.resolve(__dirname, 'dist'),
       rollupOptions: {
         // input: {
@@ -61,5 +62,6 @@ export default defineConfig({
           }
         }
       },
+
     },
   })

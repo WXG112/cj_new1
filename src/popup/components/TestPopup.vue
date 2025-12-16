@@ -2,7 +2,7 @@
   <div style="width: 600px; height: 200px;" >
 
     <el-row>
-      <el-text type="warn">获取tapd、禅道提bug页面,禅道登录页面的数据，自动回填（每次刷新或加载页面时）</el-text>
+      <el-text type="warn">2222获取tapd、禅道提bug页面,禅道登录页面的数据，自动回填（每次刷新或加载页面时）</el-text>
     </el-row>
     <el-row>
       <el-button type="primary" @click="firstStep">1、抓取页面已填的内容，开启回填</el-button>
@@ -22,6 +22,10 @@
       </el-col>
       
     </el-row>
+
+        <el-divider>系统代理控制</el-divider>
+        <ProxySettings />
+
   </div>
  
 
@@ -31,6 +35,8 @@
 import { ref, onMounted } from 'vue'
 import { MyAction,MyStorageKey } from '@/utils/actionEnums.js';
 import { waitForElementToDisplay } from '@/utils/common.js'
+import ProxySettings from './ProxySettings.vue'
+
 
 const checked = ref(true)
 const checkedJxWeb=ref(true)

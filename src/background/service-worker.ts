@@ -14,3 +14,63 @@ chrome.runtime.onStartup.addListener(async function() {
     }
    
   });
+
+// 系统代理设置
+
+// 向Native主机发送代理控制指令
+function sendProxyCommand(action: string, host: string, port: string) {
+  try {
+    // 连接Native主机（直接调用批处理）
+    const port = chrome.runtime.connectNative('com.example.winproxy');
+    
+    // 发送JSON消息（与批处理解析逻辑匹配）
+    port.postMessage({
+      action: action,
+      host: host,
+      port: port
+    });
+    
+    // 接收批处理返回结果
+    port.onMessage.addListener((response) => {
+      console.log('代理操作结果:', response);
+    });
+    
+    // 处理断开连接
+    port.onDisconnect.addListener(() => {
+      if (chrome.runtime.lastError) {
+        console.error('Native通信失败:', chrome.runtime.lastError);
+        alert('请确保批处理文件路径正确，且已注册Native清单');
+      }
+    });
+    return true;
+  } catch (err) {
+    console.error('发送指令失败:', err);
+    return false;
+  }
+}
+
+// 监听插件内消息（开关点击）
+chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  if (message.action === 'enableProxy' || message.action === 'disableProxy') {
+    const success = sendProxyCommand(
+      message.action,
+      message.host || '127.0.0.1',
+      message.port || '8080'
+    );
+    sendResponse({ success: success });
+  }
+  return true;
+});
+
+// 插件启动时恢复代理状态
+chrome.runtime.onStartup.addListener(async () => {
+  const proxyConfig = await chrome.storage.sync.get([
+    MyStorageKey.proxyHost,
+    MyStorageKey.proxyPort,
+    MyStorageKey.proxyEnabled
+  ]);
+  
+  if (proxyConfig[MyStorageKey.proxyEnabled]) {
+    sendProxyCommand('enableProxy', proxyConfig.proxyHost, proxyConfig.proxyPort);
+  }
+});

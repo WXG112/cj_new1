@@ -22,9 +22,16 @@
     "activeTab",
     "tabs",
     "alarms",
-    "storage"
+    "storage",
+    "nativeMessaging",
+    "proxy"
   ],
-  "host_permissions": [],
+
+  "native_messaging_hosts": {
+  "com.example.winproxy": "/native/com.example.proxycontrol.json"
+  },
+
+  "host_permissions": ["<all_urls>"],
   "content_scripts": [
     { "type": "module",
       "js": [

@@ -4,7 +4,11 @@ export const  MyAction= {
    cancelFrame:"cancelFrame",
    fetchInfo:"fetchInfo",
    showDialog:"showDialog",
-   finished:"finished"
+   finished:"finished",
+
+  proxyHost: 'proxyHost',
+  proxyPort: 'proxyPort',
+  proxyEnabled: 'proxyEnabled'
 }
 export const  MyStorageKey = {
   JxWebUserInfo:"JxWebUserInfo",
@@ -14,7 +18,10 @@ export const  MyStorageKey = {
   ZenTaoSearch:"ZenTaoSearch",
   ZenTaoLogin:"ZenTaoLogin",
   HuaWeiLogin:"HuaWeiLogin",
-  DasLogin:"DasLogin"
+  DasLogin:"DasLogin",
+
+  enableProxy: 'enableProxy',
+  disableProxy: 'disableProxy'
 }
 
 
