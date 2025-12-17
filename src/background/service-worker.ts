@@ -21,7 +21,7 @@ chrome.runtime.onStartup.addListener(async function() {
 function sendProxyCommand(action: string, host: string, port: string) {
   try {
     // 连接Native主机（直接调用批处理）
-    const port = chrome.runtime.connectNative('com.example.winproxy');
+    const port = chrome.runtime.connectNative('com.example.proxycontrol');
     
     // 发送JSON消息（与批处理解析逻辑匹配）
     port.postMessage({
@@ -35,13 +35,17 @@ function sendProxyCommand(action: string, host: string, port: string) {
       console.log('代理操作结果:', response);
     });
     
-    // 处理断开连接
-    port.onDisconnect.addListener(() => {
-      if (chrome.runtime.lastError) {
-        console.error('Native通信失败:', chrome.runtime.lastError);
-        alert('请确保批处理文件路径正确，且已注册Native清单');
-      }
+// 正确代码（替换为控制台日志）
+port.onDisconnect.addListener(() => {
+  if (chrome.runtime.lastError) {
+    console.error('Native通信失败:', chrome.runtime.lastError);
+    // 可选：向插件弹窗发送错误消息（通过 chrome.runtime.sendMessage）
+    chrome.runtime.sendMessage({ 
+      type: 'error', 
+      msg: 'Native通信失败：请检查Native清单注册和批处理路径' 
     });
+  }
+});
     return true;
   } catch (err) {
     console.error('发送指令失败:', err);
