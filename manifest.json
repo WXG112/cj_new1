@@ -9,7 +9,7 @@
     "38": "icons/favicon.png",
     "48": "icons/favicon.png",
     "128": "icons/favicon.png"
-},
+  },
   "action": {
     "default_title": "jx-sydr-plugin",
     "default_icon": "icons/favicon.png",
@@ -26,14 +26,10 @@
     "nativeMessaging",
     "proxy"
   ],
-
-  "native_messaging_hosts": {
-  "com.example.winproxy": "/native/com.example.proxycontrol.json"
-  },
-
   "host_permissions": ["<all_urls>"],
   "content_scripts": [
-    { "type": "module",
+    {
+      "type": "module",
       "js": [
         "content/content.js"
       ],

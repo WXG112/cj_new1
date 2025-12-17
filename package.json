@@ -20,6 +20,7 @@
     "vue": "^3.3.11"
   },
   "devDependencies": {
+    "@rollup/plugin-terser": "^0.4.4",
     "@types/node": "^20.11.6",
     "@vitejs/plugin-vue": "^4.5.2",
     "chrome-types": "^0.1.253",
