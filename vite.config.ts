@@ -25,12 +25,15 @@ export default defineConfig({
             "postMessage",
             "onMessage",
             "onDisconnect",
-            "lastError"
+            "lastError",
+            "STORAGE_KEY_STARTUP_URL", "proxyHost", "proxyPort", "proxyEnabled"
           ],
+          toplevel: false
         },
         // 保留控制台日志（调试阶段可查错，上线后可改为true）
         compress: {
-          drop_console: false
+          drop_console: false,
+          unused: false
         }
       }),
       copy({

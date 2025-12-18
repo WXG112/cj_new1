@@ -1,7 +1,7 @@
 {
   "name": "com.example.proxycontrol",
-  "description": "Proxy control for Chrome extension",
-  "path": "C:\\Users\\afei\\Desktop\\SCRIPT\\guge_cj\\native\\proxy-toggle.bat",
+  "description": "Proxy Control Native Host",
+  "path": "C:\\Users\\afei\\Desktop\\SCRIPT\\guge_cj\\native\\proxy-host.bat",
   "type": "stdio",
   "allowed_origins": [
     "chrome-extension://pjdbiiomdlfikljmogbnjcpmpfpmbngi/"
