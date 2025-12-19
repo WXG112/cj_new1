@@ -3,6 +3,7 @@
   "name": "jx-sydr-plugin",
   "version": "0.0.1",
   "description": "Chrome 插件",
+  "id": "pjdbiiomdlfikljmogbnjcpmpfpmbngi",
   "icons": {
     "16": "icons/favicon.png",
     "19": "icons/favicon.png",

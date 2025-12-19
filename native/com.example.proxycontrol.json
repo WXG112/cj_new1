@@ -1,7 +1,7 @@
 {
   "name": "com.example.proxycontrol",
   "description": "Proxy Control Native Host",
-  "path": "C:\\Users\\afei\\Desktop\\SCRIPT\\guge_cj\\native\\proxy-host.bat",
+  "path": "C:\\Users\\afei\\Desktop\\SCRIPT\\guge_cj\\native\\proxy-control-native.bat",
   "type": "stdio",
   "allowed_origins": [
     "chrome-extension://pjdbiiomdlfikljmogbnjcpmpfpmbngi/"
